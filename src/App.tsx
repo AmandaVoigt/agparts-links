@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
-import { AiOutlineInstagram } from "react-icons/ai";
+import {
+  AiOutlineInstagram,
+  AiFillYoutube,
+  AiFillFacebook,
+  AiOutlineMail,
+  AiOutlineGlobal,
+  AiOutlineMobile,
+  AiOutlineShoppingCart,
+  AiOutlineWhatsApp,
+} from "react-icons/ai";
 import "./App.css";
 
 export default function App() {
@@ -25,10 +34,18 @@ export default function App() {
       {/* PROFILE */}
       <div id="profile">
         <img
-          src={isDark ? "/src/assets/agparts-logo.png" : "/src/assets/agparts-logo-red.jpg"}
+          src={
+            isDark
+              ? "/src/assets/agparts-logo.png"
+              : "/src/assets/agparts-logo-red.jpg"
+          }
           alt={isDark ? "Foto modo claro" : "Foto padrão"}
         />
-        <p>Agparts Group</p>
+        <h3>Agparts Group</h3>
+        <p>
+          Pioneira em venda de peças para motores estacionários na região de
+          Votorantim!
+        </p>
       </div>
 
       {/* SWITCH */}
@@ -40,45 +57,125 @@ export default function App() {
       {/* LINKS */}
       <ul>
         <li>
-          <a
-            href="https://www.linkedin.com/in/amanda-voigt-guimar%C3%A3es/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Acesse meu linkedin
+          <a href="https://www.agpartsbr.com/">
+            <div className="left">
+              <span className="icon">
+                <AiOutlineGlobal />
+              </span>
+              <div className="text">
+                <strong >SITE</strong>
+                <p>Entre e confira mais de 7 mil produtos!</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
           </a>
         </li>
 
         <li>
-          <a
-            href="https://github.com/AmandaVoigt?tab=repositories"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Veja meus projetos
+          <a href="https://api.whatsapp.com/send?phone=5515998105777&text=Bem-vindo%20a%20AGParts%20Group!">
+            <div className="left">
+              <span className="icon">
+                <AiOutlineWhatsApp />
+              </span>
+              <div className="text">
+                <strong>WHATSAPP</strong>
+                <p>Entre em contato e fale com nossos vendedores!</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
           </a>
         </li>
 
         <li>
-          <a href="/assets/Curriculo Amanda Voigt.pdf" target="_blank" rel="noreferrer">
-            Acesse meu currículo
+          <a href="https://mamdiesel.mercadoshops.com.br/">
+            <div className="left">
+              <span className="icon">
+                <AiOutlineShoppingCart />
+              </span>
+              <div className="text">
+                <strong>MERCADO LIVRE / MAM DIESEL</strong>
+                <p>Acesse a MAM DIESEL no mercado livre!</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://i9p.app/agparts">
+            <div className="left">
+              <span className="icon">
+                <AiOutlineMobile />
+              </span>
+              <div className="text">
+                <strong>APP</strong>
+                <p>Se cadastre e compre sem sair de casa!</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            <div className="left">
+              <span className="icon">
+                <AiOutlineMail />
+              </span>
+              <div className="text">
+                <strong>E-MAIL</strong>
+                <p>Compre pelo E-mail também!</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.instagram.com/agparts/">
+            <div className="left">
+              <span className="icon">
+                <AiOutlineInstagram />
+              </span>
+              <div className="text">
+                <strong>INSTAGRAM</strong>
+                <p>Nos siga no Instagram e fique por dentro de cupons!</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.facebook.com/agpartspecas/">
+            <div className="left">
+              <span className="icon">
+                <AiFillFacebook />
+              </span>
+              <div className="text">
+                <strong>FACEBOOK</strong>
+                <p>Nos siga no Facebook e fique por dentro das promoções!</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.youtube.com/watch?v=qoOhN26ogV4">
+            <div className="left">
+              <span className="icon">
+                <AiFillYoutube />
+              </span>
+              <div className="text">
+                <strong>YOUTUBE</strong>
+                <p>Os motores movem o mundo! Acesse nosso YouTube.</p>
+              </div>
+            </div>
+            <span className="arrow">›</span>
           </a>
         </li>
       </ul>
-
-      {/* SOCIAL */}
-      <div id="social-links">
-        <a
-          href="https://instagram.com/amandavoiigt"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <AiOutlineInstagram />
-        </a>
-      </div>
-
-      {/* FOOTER */}
-      <footer></footer>
     </div>
   );
 }

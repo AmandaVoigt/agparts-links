@@ -8,34 +8,40 @@
 /* ================= THEME ================= */
 :root {
   --text-color: white;
-  --bg-url: url("/assets/bg-mobile.jpg");
+  --bg-url: url("/src/assets/bg-desktop.png");
   --stroke-color: rgba(255, 255, 255, 0.5);
-  --surface-color: rgba(255, 255, 255, 0.08);
+  --surface-color: rgba(253, 253, 253, 0.13);
   --surface-color-hover: rgba(255, 255, 255, 0.15);
   --highlight-color: rgba(255, 255, 255, 0.2);
-  --switch-bg-url: url("/src/assets/moon-stars.svg");
+  --switch-bg-url: url("/src/assets/moon-svgrepo-com.svg");
+  --icon-color: rgba(28, 228, 21, 0.925);
 }
 
-/* DARK MODE (você usa .dark no TS) */
+/* DARK MODE */
 .dark {
   --text-color: black;
-  --bg-url: url("/assets/bg-mobile-light.jpg");
+  --bg-url: url("/src/assets/bg-desktop-light.png");
   --stroke-color: rgba(0, 0, 0, 0.4);
-  --surface-color: rgba(0, 0, 0, 0.06);
+  --surface-color: rgba(255, 255, 255, 0.596);
   --surface-color-hover: rgba(0, 0, 0, 0.12);
   --highlight-color: rgba(0, 0, 0, 0.1);
-  --switch-bg-url: url("/src/assets/sun.svg");
+  --switch-bg-url: url("/src/assets/sun-svgrepo-com.svg");
+  --icon-color: rgba(3, 100, 0, 0.925);
 }
 
 /* ================= BASE ================= */
 body {
-   background: var(--bg-url) no-repeat;
+  background: var(--bg-url) no-repeat center;
   background-size: cover;
-  background-position: center 70%;
-  height: 100vh;
+  background-position: center;
 }
 
-body * {
+h3 {
+  padding: 1rem;
+  color: var(--text-color);
+}
+
+p {
   color: var(--text-color);
 }
 
@@ -43,16 +49,8 @@ body * {
 #container {
   width: 100%;
   max-width: 480px;
-  margin: 56px auto;
+  margin: 0 auto;
   padding: 0 24px;
-}
-
-#profile img {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  border: 1px solid #ddd;
-  object-fit: cover;
 }
 
 /* ================= PROFILE ================= */
@@ -62,8 +60,11 @@ body * {
 }
 
 #profile img {
-  width: 120px;
-  object-fit: contain;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  border: 2px solid var(--stroke-color);
+  object-fit: cover;
 }
 
 #profile p {
@@ -82,20 +83,18 @@ body * {
 #switch button {
   width: 32px;
   height: 32px;
-  background: white var(--switch-bg-url) no-repeat center;
+  background: rgb(255, 255, 255) var(--switch-bg-url) no-repeat center;
+  background-size: 18px;
   border: none;
   border-radius: 50%;
-
   position: absolute;
   top: 50%;
   left: 0;
   transform: translateY(-50%);
   z-index: 1;
-
   transition: all 0.3s;
 }
 
-/* quando estiver dark */
 .dark #switch button {
   left: 50%;
 }
@@ -108,11 +107,9 @@ body * {
   display: block;
   width: 64px;
   height: 24px;
-
   background: var(--surface-color);
   border: 1px solid var(--stroke-color);
   border-radius: 999px;
-
   backdrop-filter: blur(4px);
 }
 
@@ -127,24 +124,67 @@ ul {
 
 ul li a {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-
-  padding: 14px 20px;
-
+  padding: 16px;
+  border-radius: 12px;
   background: var(--surface-color);
   border: 1px solid var(--stroke-color);
-  border-radius: 10px;
-
   text-decoration: none;
-  font-weight: 500;
-
-  transition: all 0.2s;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
 }
 
 ul li a:hover {
   background: var(--surface-color-hover);
   border-color: var(--text-color);
+  transform: translateY(-2px);
+}
+
+/* ================= LINK CONTENT ================= */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+}
+
+svg {
+  color: var(--icon-color);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color);
+}
+
+.text strong {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.text p {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.arrow {
+  font-size: 20px;
+  opacity: 0.5;
+  transition: 0.2s;
+}
+
+ul li a:hover .arrow {
+  transform: translateX(4px);
 }
 
 /* ================= SOCIAL ================= */
@@ -152,7 +192,6 @@ ul li a:hover {
   display: flex;
   justify-content: center;
   gap: 12px;
-
   padding: 16px 0;
   font-size: 22px;
 }
@@ -161,10 +200,8 @@ ul li a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 12px;
   border-radius: 50%;
-
   transition: 0.2s;
 }
 
@@ -182,11 +219,66 @@ footer {
 
 /* ================= RESPONSIVO ================= */
 @media (min-width: 700px) {
+  body {
+    height: 100vh;
+  }
+
   :root {
-    --bg-url: url("./assets/bg-desktop.png");
+    --bg-url: url("/src/assets/bg-desktop.png");
   }
 
   .dark {
-    --bg-url: url("./assets/bg-desktop-light.png");
+    --bg-url: url("/src/assets/bg-desktop-light.png");
+  }
+}
+
+/* ================= MOBILE (até 480px) ================= */
+@media (max-width: 480px) {
+  #container {
+    padding: 0 16px;
+  }
+
+  #profile {
+    padding: 20px 16px;
+  }
+
+  #profile img {
+    width: 80px;
+    height: 80px;
+  }
+
+  h3 {
+    font-size: 18px;
+    padding: 0.5rem;
+  }
+
+  ul {
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  ul li a {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .left {
+    gap: 10px;
+  }
+
+  .icon {
+    font-size: 20px;
+  }
+
+  .text strong {
+    font-size: 13px;
+  }
+
+  .text p {
+    font-size: 11px;
+  }
+
+  .arrow {
+    font-size: 18px;
   }
 }
