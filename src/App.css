@@ -1,10 +1,192 @@
 * {
-  padding: 0;
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   font-family: "Montserrat", sans-serif;
-  
 }
 
-.App{
+/* ================= THEME ================= */
+:root {
+  --text-color: white;
+  --bg-url: url("/assets/bg-mobile.jpg");
+  --stroke-color: rgba(255, 255, 255, 0.5);
+  --surface-color: rgba(255, 255, 255, 0.08);
+  --surface-color-hover: rgba(255, 255, 255, 0.15);
+  --highlight-color: rgba(255, 255, 255, 0.2);
+  --switch-bg-url: url("/src/assets/moon-stars.svg");
+}
 
+/* DARK MODE (você usa .dark no TS) */
+.dark {
+  --text-color: black;
+  --bg-url: url("/assets/bg-mobile-light.jpg");
+  --stroke-color: rgba(0, 0, 0, 0.4);
+  --surface-color: rgba(0, 0, 0, 0.06);
+  --surface-color-hover: rgba(0, 0, 0, 0.12);
+  --highlight-color: rgba(0, 0, 0, 0.1);
+  --switch-bg-url: url("/src/assets/sun.svg");
+}
+
+/* ================= BASE ================= */
+body {
+   background: var(--bg-url) no-repeat;
+  background-size: cover;
+  background-position: center 70%;
+  height: 100vh;
+}
+
+body * {
+  color: var(--text-color);
+}
+
+/* ================= CONTAINER ================= */
+#container {
+  width: 100%;
+  max-width: 480px;
+  margin: 56px auto;
+  padding: 0 24px;
+}
+
+#profile img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  object-fit: cover;
+}
+
+/* ================= PROFILE ================= */
+#profile {
+  text-align: center;
+  padding: 24px;
+}
+
+#profile img {
+  width: 120px;
+  object-fit: contain;
+}
+
+#profile p {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* ================= SWITCH ================= */
+#switch {
+  position: relative;
+  width: 64px;
+  margin: 8px auto;
+  cursor: pointer;
+}
+
+#switch button {
+  width: 32px;
+  height: 32px;
+  background: white var(--switch-bg-url) no-repeat center;
+  border: none;
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 1;
+
+  transition: all 0.3s;
+}
+
+/* quando estiver dark */
+.dark #switch button {
+  left: 50%;
+}
+
+#switch button:hover {
+  outline: 6px solid var(--highlight-color);
+}
+
+#switch span {
+  display: block;
+  width: 64px;
+  height: 24px;
+
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  border-radius: 999px;
+
+  backdrop-filter: blur(4px);
+}
+
+/* ================= LINKS ================= */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 0;
+}
+
+ul li a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 14px 20px;
+
+  background: var(--surface-color);
+  border: 1px solid var(--stroke-color);
+  border-radius: 10px;
+
+  text-decoration: none;
+  font-weight: 500;
+
+  transition: all 0.2s;
+}
+
+ul li a:hover {
+  background: var(--surface-color-hover);
+  border-color: var(--text-color);
+}
+
+/* ================= SOCIAL ================= */
+#social-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 16px 0;
+  font-size: 22px;
+}
+
+#social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px;
+  border-radius: 50%;
+
+  transition: 0.2s;
+}
+
+#social-links a:hover {
+  background: var(--highlight-color);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  font-size: 14px;
+  padding: 16px 0;
+  opacity: 0.7;
+}
+
+/* ================= RESPONSIVO ================= */
+@media (min-width: 700px) {
+  :root {
+    --bg-url: url("./assets/bg-desktop.png");
+  }
+
+  .dark {
+    --bg-url: url("./assets/bg-desktop-light.png");
+  }
 }
