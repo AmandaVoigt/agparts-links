@@ -11,7 +11,7 @@
   --bg-url: url("/src/assets/bg-desktop.png");
   --stroke-color: rgba(255, 255, 255, 0.5);
   --surface-color: rgba(253, 253, 253, 0.13);
-  --surface-color-hover: rgba(255, 255, 255, 0.15);
+  --surface-color-hover: rgba(255, 255, 255, 0.322);
   --highlight-color: rgba(255, 255, 255, 0.2);
   --switch-bg-url: url("/src/assets/moon-svgrepo-com.svg");
   --icon-color: rgba(28, 228, 21, 0.925);
@@ -181,6 +181,7 @@ svg {
   font-size: 20px;
   opacity: 0.5;
   transition: 0.2s;
+  color: var(--text-color);
 }
 
 ul li a:hover .arrow {
