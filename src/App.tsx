@@ -10,6 +10,8 @@ import {
   AiOutlineWhatsApp,
 } from "react-icons/ai";
 import "./App.css";
+import LogoDark from "./assets/agparts-logo-red.jpg"
+import LogoLight from "./assets/agparts-logo.png"
 
 export default function App() {
   const [isDark, setIsDark] = useState(false);
@@ -36,8 +38,8 @@ export default function App() {
         <img
           src={
             isDark
-              ? "/src/assets/agparts-logo.png"
-              : "/src/assets/agparts-logo-red.jpg"
+              ? LogoDark 
+              : LogoLight
           }
           alt={isDark ? "Foto modo claro" : "Foto padrão"}
         />
